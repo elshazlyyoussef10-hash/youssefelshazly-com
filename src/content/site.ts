@@ -24,7 +24,7 @@ const en = {
     tagline: "I design and build fast, elegant websites that help small businesses and startups stand out and grow.",
     hire: "Hire me",
     work: "View my work",
-    photoAlt: "Your photo here",
+    photoAlt: "Portrait of Youssef Elshazly",
   },
   services: {
     eyebrow: "Services",
@@ -109,7 +109,7 @@ const ar: typeof en = {
     tagline: "أصمم وأبني مواقع سريعة وأنيقة تساعد الشركات الصغيرة والناشئة على التميّز والنمو.",
     hire: "وظّفني",
     work: "شاهد أعمالي",
-    photoAlt: "صورتك هنا",
+    photoAlt: "صورة يوسف الشاذلي",
   },
   services: {
     eyebrow: "الخدمات",
