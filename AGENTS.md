@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- All site copy (EN + AR) lives in src/content/site.ts; components read it via usePrefs() so the owner edits one file.
+- Language/theme live in PrefsProvider (src/components/site/prefs.tsx), set html dir/lang/.dark client-side; Arabic uses the Cairo font token.
