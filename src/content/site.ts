@@ -5,7 +5,7 @@
 export type Lang = "en" | "ar";
 
 export const contactInfo = {
-  email: "hello@alexmorgan.dev",
+  email: "elshazlyyoussef10@gmail.com",
   socials: [
     { name: "GitHub", url: "https://github.com/" },
     { name: "LinkedIn", url: "https://linkedin.com/" },
@@ -15,11 +15,11 @@ export const contactInfo = {
 };
 
 const en = {
-  meta: { title: "Alex Morgan — Freelance Web Designer & Developer", description: "Portfolio of Alex Morgan, a freelance web designer and developer crafting fast, beautiful websites." },
+  meta: { title: "Youssef Elshazly — Freelance Web Designer & Developer", description: "Portfolio of Youssef Elshazly, a freelance web designer and developer crafting fast, beautiful websites." },
   nav: { services: "Services", work: "Work", about: "About", skills: "Skills", testimonials: "Testimonials", contact: "Contact", hire: "Hire me", langToggle: "عربي", themeToggle: "Toggle theme", menu: "Menu" },
   hero: {
     available: "Available for new projects",
-    name: "Alex Morgan",
+    name: "Youssef Elshazly",
     title: "Freelance Web Designer & Developer",
     tagline: "I design and build fast, elegant websites that help small businesses and startups stand out and grow.",
     hire: "Hire me",
@@ -52,7 +52,7 @@ const en = {
     eyebrow: "About me",
     heading: "Design with purpose, code with care",
     bio: [
-      "I'm Alex, a freelance designer and developer with a passion for building websites that look great and work even better.",
+      "I'm Youssef, a freelance designer and developer with a passion for building websites that look great and work even better.",
       "I partner closely with clients from first sketch to launch, keeping things simple, transparent and on schedule.",
     ],
     stats: [
@@ -77,8 +77,8 @@ const en = {
     eyebrow: "Testimonials",
     heading: "What clients say",
     items: [
-      { quote: "Alex completely transformed our online presence. The new site is beautiful and our bookings doubled.", name: "Sarah Chen", role: "Owner, Bloom Café" },
-      { quote: "Professional, fast and a pleasure to work with. Alex understood exactly what we needed.", name: "James Walker", role: "CEO, Northwind" },
+      { quote: "Youssef completely transformed our online presence. The new site is beautiful and our bookings doubled.", name: "Sarah Chen", role: "Owner, Bloom Café" },
+      { quote: "Professional, fast and a pleasure to work with. Youssef understood exactly what we needed.", name: "James Walker", role: "CEO, Northwind" },
       { quote: "Our new brand finally feels like us. Highly recommended for any creative project.", name: "Lina Haddad", role: "Founder, Atlas Studio" },
     ],
   },
@@ -100,11 +100,11 @@ const en = {
 };
 
 const ar: typeof en = {
-  meta: { title: "أليكس مورغان — مصمم ومطور مواقع مستقل", description: "معرض أعمال أليكس مورغان، مصمم ومطور مواقع مستقل يبني مواقع سريعة وجميلة." },
+  meta: { title: "يوسف الشاذلي — مصمم ومطور مواقع مستقل", description: "معرض أعمال يوسف الشاذلي، مصمم ومطور مواقع مستقل يبني مواقع سريعة وجميلة." },
   nav: { services: "الخدمات", work: "الأعمال", about: "نبذة", skills: "المهارات", testimonials: "آراء العملاء", contact: "تواصل", hire: "وظّفني", langToggle: "EN", themeToggle: "تبديل المظهر", menu: "القائمة" },
   hero: {
     available: "متاح لمشاريع جديدة",
-    name: "أليكس مورغان",
+    name: "يوسف الشاذلي",
     title: "مصمم ومطور مواقع مستقل",
     tagline: "أصمم وأبني مواقع سريعة وأنيقة تساعد الشركات الصغيرة والناشئة على التميّز والنمو.",
     hire: "وظّفني",
@@ -137,7 +137,7 @@ const ar: typeof en = {
     eyebrow: "نبذة عني",
     heading: "تصميم بهدف، وبرمجة بعناية",
     bio: [
-      "أنا أليكس، مصمم ومطور مستقل شغوف ببناء مواقع تبدو رائعة وتعمل بشكل أفضل.",
+      "أنا يوسف، مصمم ومطور مستقل شغوف ببناء مواقع تبدو رائعة وتعمل بشكل أفضل.",
       "أعمل عن قرب مع عملائي من أول فكرة حتى الإطلاق، ببساطة ووضوح والتزام بالمواعيد.",
     ],
     stats: [
@@ -162,7 +162,7 @@ const ar: typeof en = {
     eyebrow: "آراء العملاء",
     heading: "ماذا يقول العملاء",
     items: [
-      { quote: "غيّر أليكس حضورنا الرقمي بالكامل. الموقع الجديد رائع وتضاعفت حجوزاتنا.", name: "سارة تشين", role: "مالكة مقهى بلوم" },
+      { quote: "غيّر يوسف حضورنا الرقمي بالكامل. الموقع الجديد رائع وتضاعفت حجوزاتنا.", name: "سارة تشين", role: "مالكة مقهى بلوم" },
       { quote: "محترف وسريع ومن الممتع العمل معه. فهم تماماً ما نحتاجه.", name: "جيمس ووكر", role: "الرئيس التنفيذي، نورثويند" },
       { quote: "هويتنا الجديدة تعبّر عنا أخيراً. أنصح به لأي مشروع إبداعي.", name: "لينا حداد", role: "مؤسسة استوديو أطلس" },
     ],
