@@ -56,7 +56,6 @@ const en = {
       "I partner closely with clients from first sketch to launch, keeping things simple, transparent and on schedule.",
     ],
     stats: [
-      { value: "120+", label: "Projects completed" },
       { value: "90+", label: "Happy clients" },
     ],
   },
@@ -140,7 +139,6 @@ const ar: typeof en = {
       "أعمل عن قرب مع عملائي من أول فكرة حتى الإطلاق، ببساطة ووضوح والتزام بالمواعيد.",
     ],
     stats: [
-      { value: "+١٢٠", label: "مشروع منجز" },
       { value: "+٩٠", label: "عميل سعيد" },
     ],
   },
