@@ -3,8 +3,9 @@ import { z } from "zod";
 import { toast } from "sonner";
 import {
   ArrowRight, ArrowUp, Code2, Github, Globe, Languages, Linkedin, Mail, Menu, MessageSquare,
-  Moon, Palette, Quote, Sparkles, Sun, User, X, Dribbble, Twitter, Layers, ShoppingBag, PenTool, LayoutGrid,
+  Moon, Palette, Quote, Sparkles, Sun, X, Dribbble, Twitter, Layers, ShoppingBag, PenTool, LayoutGrid,
 } from "lucide-react";
+import portrait from "@/assets/youssef-portrait.jpeg.asset.json";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -99,12 +100,11 @@ export function Hero() {
         <Reveal delay={150} className="mx-auto w-full max-w-sm">
           <div className="relative aspect-square">
             <div className="absolute inset-0 rotate-6 rounded-[2.5rem] bg-primary/15" />
-            <div className="relative grid size-full place-items-center rounded-[2.5rem] border border-border bg-gradient-to-br from-muted to-card shadow-soft">
-              <div className="flex flex-col items-center gap-3 text-muted-foreground">
-                <User className="size-24 stroke-1" />
-                <span className="text-sm">{t.hero.photoAlt}</span>
-              </div>
-            </div>
+            <img
+              src={portrait.url}
+              alt={t.hero.photoAlt}
+              className="relative size-full rounded-[2.5rem] border border-border object-cover shadow-soft"
+            />
           </div>
         </Reveal>
       </div>
