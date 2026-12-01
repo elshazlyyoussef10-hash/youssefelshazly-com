@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PrefsProvider } from "@/components/site/prefs";
-import { About, Contact, Footer, Hero, Navbar, Portfolio, Services, Skills, Testimonials } from "@/components/site/Sections";
+import { About, Contact, Footer, Hero, Navbar, Portfolio, Process, Services, Skills } from "@/components/site/Sections";
 import { content } from "@/content/site";
 
 const { title, description } = content.en.meta;
@@ -29,7 +29,7 @@ function Index() {
         <Portfolio />
         <About />
         <Skills />
-        <Testimonials />
+        <Process />
         <Contact />
       </main>
       <Footer />

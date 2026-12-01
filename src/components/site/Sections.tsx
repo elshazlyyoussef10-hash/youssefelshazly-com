@@ -2,8 +2,8 @@ import { useState, type FormEvent } from "react";
 import { z } from "zod";
 import { toast } from "sonner";
 import {
-  ArrowRight, ArrowUp, Code2, Github, Globe, Languages, Linkedin, Mail, Menu, MessageSquare,
-  Moon, Palette, Quote, Sparkles, Sun, X, Dribbble, Twitter, Layers, ShoppingBag, PenTool, LayoutGrid,
+  ArrowRight, ArrowUp, Check, Code2, Copy, Github, Globe, Languages, Linkedin, Mail, Menu,
+  MessageSquare, Moon, Palette, Sparkles, Sun, X,
 } from "lucide-react";
 import portrait from "@/assets/youssef-portrait.jpeg.asset.json";
 import { Button } from "@/components/ui/button";
@@ -11,13 +11,13 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { contactInfo } from "@/content/site";
+import { buildContactMailto } from "@/lib/mailto";
 import { usePrefs } from "./prefs";
 import { Reveal } from "./Reveal";
 import { cn } from "@/lib/utils";
 
 const serviceIcons = { palette: Palette, code: Code2, sparkles: Sparkles, message: MessageSquare } as const;
-const projectIcons = [PenTool, LayoutGrid, Layers, Sparkles, ShoppingBag, Globe];
-const socialIcons: Record<string, typeof Github> = { GitHub: Github, LinkedIn: Linkedin, Dribbble, X: Twitter };
+const socialIcons: Record<string, typeof Github> = { GitHub: Github, LinkedIn: Linkedin };
 
 function SectionHead({ eyebrow, heading }: { eyebrow: string; heading: string }) {
   return (
@@ -33,7 +33,7 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const links = [
     ["services", t.nav.services], ["work", t.nav.work], ["about", t.nav.about],
-    ["skills", t.nav.skills], ["testimonials", t.nav.testimonials], ["contact", t.nav.contact],
+    ["skills", t.nav.skills], ["process", t.nav.process], ["contact", t.nav.contact],
   ] as const;
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/75 backdrop-blur-lg">
@@ -143,24 +143,43 @@ export function Portfolio() {
     <section id="work" className="section bg-muted/40">
       <div className="container-site">
         <SectionHead eyebrow={t.portfolio.eyebrow} heading={t.portfolio.heading} />
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {t.portfolio.items.map((p, i) => {
-            const Icon = projectIcons[i % projectIcons.length] ?? Globe;
-            return (
-              <Reveal key={p.title} delay={(i % 3) * 80}>
-                <article className="card-lift group h-full overflow-hidden rounded-2xl border border-border bg-card">
-                  <div className={cn("project-thumb relative grid aspect-[4/3] place-items-center overflow-hidden", `thumb-${i % 6}`)}>
-                    <Icon className="size-14 stroke-[1.25] text-primary/70 transition-transform duration-500 group-hover:scale-110" />
+        <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
+          {t.portfolio.items.map((p) => (
+            <Reveal key={p.title}>
+              <article className="card-lift group h-full overflow-hidden rounded-2xl border border-border bg-card">
+                <a href={p.url} target="_blank" rel="noopener noreferrer" className="flex h-full flex-col">
+                  <div className={cn("project-thumb thumb-0 relative grid aspect-[4/3] place-items-center overflow-hidden")}>
+                    <Code2 className="size-14 stroke-[1.25] text-primary/70 transition-transform duration-500 group-hover:scale-110" />
                   </div>
-                  <div className="p-6">
-                    <span className="inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">{p.category}</span>
+                  <div className="flex flex-1 flex-col p-6">
+                    <span className="inline-block self-start rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">{p.category}</span>
                     <h3 className="mt-3 text-lg font-semibold">{p.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.text}</p>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{p.text}</p>
+                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                      {p.linkLabel}<ArrowRight className="size-4 rtl:rotate-180" />
+                    </span>
                   </div>
-                </article>
-              </Reveal>
-            );
-          })}
+                </a>
+              </article>
+            </Reveal>
+          ))}
+          <Reveal delay={80}>
+            <a
+              href={t.portfolio.more.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="card-lift group flex h-full min-h-72 flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card p-8 text-center hover:border-primary"
+            >
+              <span className="grid size-14 place-items-center rounded-2xl bg-primary/10 text-primary">
+                <Github className="size-7" />
+              </span>
+              <h3 className="mt-5 text-xl font-semibold">{t.portfolio.more.title}</h3>
+              <p className="mt-3 max-w-sm leading-relaxed text-muted-foreground">{t.portfolio.more.text}</p>
+              <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                {t.portfolio.more.action}<ArrowRight className="size-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+              </span>
+            </a>
+          </Reveal>
         </div>
       </div>
     </section>
@@ -177,11 +196,11 @@ export function About() {
           <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{t.about.heading}</h2>
           {t.about.bio.map((b) => <p key={b} className="mt-5 text-lg leading-relaxed text-muted-foreground">{b}</p>)}
         </Reveal>
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid gap-4 sm:grid-cols-3">
           {t.about.stats.map((s, i) => (
-            <Reveal key={s.label} delay={i * 100}>
-              <div className="card-lift rounded-2xl border border-border bg-card p-5 text-center sm:p-7">
-                <div className="text-3xl font-extrabold text-primary sm:text-4xl">{s.value}</div>
+            <Reveal key={s.label} delay={i * 100} className="h-full">
+              <div className="card-lift h-full rounded-2xl border border-border bg-card p-5 text-center sm:p-6">
+                <div className="text-2xl font-extrabold leading-tight text-primary lg:text-3xl">{s.value}</div>
                 <div className="mt-2 text-xs text-muted-foreground sm:text-sm">{s.label}</div>
               </div>
             </Reveal>
@@ -198,45 +217,30 @@ export function Skills() {
     <section id="skills" className="section bg-muted/40">
       <div className="container-site">
         <SectionHead eyebrow={t.skills.eyebrow} heading={t.skills.heading} />
-        <div className="grid gap-12 lg:grid-cols-2">
-          <Reveal className="space-y-6">
-            {t.skills.bars.map((s) => (
-              <div key={s.name}>
-                <div className="mb-2 flex justify-between text-sm font-medium"><span>{s.name}</span><span className="text-muted-foreground" dir="ltr">{s.level}%</span></div>
-                <div className="h-2 overflow-hidden rounded-full bg-border">
-                  <div className="skill-bar h-full rounded-full bg-primary" style={{ width: `${s.level}%` }} />
-                </div>
-              </div>
-            ))}
-          </Reveal>
-          <Reveal delay={120} className="flex flex-wrap content-start gap-3">
-            {t.skills.badges.map((b) => (
-              <span key={b} className="rounded-full border border-border bg-card px-4 py-2 text-sm font-medium transition-colors hover:border-primary hover:text-primary">{b}</span>
-            ))}
-          </Reveal>
-        </div>
+        <Reveal className="mx-auto flex max-w-3xl flex-wrap justify-center gap-3">
+          {t.skills.badges.map((b) => (
+            <span key={b} className="rounded-full border border-border bg-card px-4 py-2 text-sm font-medium transition-colors hover:border-primary hover:text-primary">{b}</span>
+          ))}
+        </Reveal>
       </div>
     </section>
   );
 }
 
-export function Testimonials() {
+export function Process() {
   const { t } = usePrefs();
   return (
-    <section id="testimonials" className="section">
+    <section id="process" className="section">
       <div className="container-site">
-        <SectionHead eyebrow={t.testimonials.eyebrow} heading={t.testimonials.heading} />
-        <div className="grid gap-6 md:grid-cols-3">
-          {t.testimonials.items.map((q, i) => (
-            <Reveal key={q.name} delay={i * 100}>
-              <figure className="card-lift flex h-full flex-col rounded-2xl border border-border bg-card p-7">
-                <Quote className="size-8 text-primary/40 rtl:-scale-x-100" />
-                <blockquote className="mt-4 flex-1 leading-relaxed">{q.quote}</blockquote>
-                <figcaption className="mt-6 flex items-center gap-3">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary/10 font-semibold text-primary">{q.name.charAt(0)}</span>
-                  <span className="min-w-0"><span className="block font-semibold">{q.name}</span><span className="block text-sm text-muted-foreground">{q.role}</span></span>
-                </figcaption>
-              </figure>
+        <SectionHead eyebrow={t.process.eyebrow} heading={t.process.heading} />
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {t.process.steps.map((step, i) => (
+            <Reveal key={step.number} delay={i * 80}>
+              <div className="card-lift h-full rounded-2xl border border-border bg-card p-7">
+                <div className="grid size-12 place-items-center rounded-xl bg-primary/10 text-lg font-bold text-primary">{step.number}</div>
+                <h3 className="mt-5 text-lg font-semibold">{step.title}</h3>
+                <p className="mt-2 leading-relaxed text-muted-foreground">{step.text}</p>
+              </div>
             </Reveal>
           ))}
         </div>
@@ -251,7 +255,7 @@ export function Contact() {
   const { t } = usePrefs();
   const c = t.contact;
   const [errors, setErrors] = useState<Errors>({});
-  const [sending, setSending] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const schema = z.object({
     name: z.string().trim().min(1, c.errors.name).max(100, c.errors.tooLong),
@@ -274,13 +278,25 @@ export function Contact() {
       return;
     }
     setErrors({});
-    setSending(true);
-    // Demo only: replace with a real email service later.
-    setTimeout(() => {
-      setSending(false);
-      form.reset();
-      toast.success(c.successTitle, { description: c.successText });
-    }, 700);
+    window.location.href = buildContactMailto({
+      to: contactInfo.email,
+      subject: c.emailSubject,
+      nameLabel: c.name,
+      emailLabel: c.email,
+      name: res.data.name,
+      email: res.data.email,
+      message: res.data.message,
+    });
+    toast.success(c.successTitle, { description: c.successText });
+  };
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(contactInfo.email);
+      setCopied(true);
+    } catch {
+      toast.error(c.copyError);
+    }
   };
 
   return (
@@ -292,9 +308,15 @@ export function Contact() {
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{c.text}</p>
           <div className="mt-8">
             <p className="text-sm font-medium text-muted-foreground">{c.emailLabel}</p>
-            <a href={`mailto:${contactInfo.email}`} className="mt-1 inline-flex items-center gap-2 text-lg font-semibold hover:text-primary" dir="ltr">
-              <Mail className="size-5" /> {contactInfo.email}
-            </a>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <a href={`mailto:${contactInfo.email}`} className="inline-flex items-center gap-2 text-lg font-semibold hover:text-primary" dir="ltr">
+                <Mail className="size-5" /> {contactInfo.email}
+              </a>
+              <Button type="button" variant="outline" size="sm" onClick={copyEmail} className="h-8 gap-1.5">
+                {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
+                {copied ? c.copied : c.copy}
+              </Button>
+            </div>
           </div>
           <div className="mt-8">
             <p className="text-sm font-medium text-muted-foreground">{c.followLabel}</p>
@@ -302,7 +324,7 @@ export function Contact() {
               {contactInfo.socials.map((s) => {
                 const Icon = socialIcons[s.name] ?? Globe;
                 return (
-                  <a key={s.name} href={s.url} target="_blank" rel="noreferrer" aria-label={s.name}
+                  <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.name}
                     className="grid size-11 place-items-center rounded-xl border border-border bg-card transition-all hover:-translate-y-0.5 hover:border-primary hover:text-primary">
                     <Icon className="size-5" />
                   </a>
@@ -326,7 +348,7 @@ export function Contact() {
               <Textarea id="message" name="message" rows={5} placeholder={c.messagePh} aria-invalid={!!errors.message} maxLength={1000} />
               {errors.message && <p className="text-sm text-destructive">{errors.message}</p>}
             </div>
-            <Button type="submit" size="lg" className="h-12 w-full" disabled={sending}>{sending ? c.sending : c.send}</Button>
+            <Button type="submit" size="lg" className="h-12 w-full">{c.send}</Button>
           </form>
         </Reveal>
       </div>
