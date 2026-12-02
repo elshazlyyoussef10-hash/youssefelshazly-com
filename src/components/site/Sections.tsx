@@ -200,7 +200,7 @@ export function About() {
           {t.about.stats.map((s, i) => (
             <Reveal key={s.label} delay={i * 100} className="h-full">
               <div className="card-lift h-full rounded-2xl border border-border bg-card p-5 text-center sm:p-6">
-                <div className="text-2xl font-extrabold leading-tight text-primary lg:text-3xl">{s.value}</div>
+                <div className="break-words text-lg font-extrabold leading-tight text-primary sm:text-xl">{s.value}</div>
                 <div className="mt-2 text-xs text-muted-foreground sm:text-sm">{s.label}</div>
               </div>
             </Reveal>
