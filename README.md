@@ -1,42 +1,35 @@
 # Youssefelshazly Com
 
-Build a modern, polished freelancer portfolio website (a presentable mockup with placeholder content that's easy to edit later).
 
-Sections, in a single scrolling page with a sticky navbar:
-1. Hero: freelancer name, a one-line title (e.g. "Freelance Web Designer & Developer"), short tagline, a "Hire me" button and a "View my work" button, and a profile photo placeholder.
-2. Services: 3-4 cards with icons (e.g. Web Design, Web Development, Branding, Consulting), each with a short description.
-3. Portfolio: a responsive grid of 6 project cards with image placeholders, title, category tag, and short description.
-4. About: short bio, plus a row of stats (years of experience, projects completed, happy clients).
-5. Skills: tidy skill badges or progress bars.
-6. Testimonials: 3 client quotes with name and role.
-7. Contact: a contact form (name, email, message) with front-end validation and a success toast, plus email and social links.
-8. Footer.
+# Leon Agency — Landing Page (HTML & CSS Practice)
 
-Design: clean, modern, professional; generous whitespace, rounded cards, subtle hover animations and scroll-reveal effects, a refined color palette with one accent color, light and dark mode toggle. Fully responsive on mobile.
+A landing page for a creative agency, built to practice HTML and CSS. I followed the Elzero Web School course and rebuilt the design myself to learn the basics of page structure and styling.
 
-Language: support both English and Arabic with a language toggle in the navbar; Arabic switches the layout to RTL. Use a good Arabic-friendly font (e.g. Cairo or Tajawal) for Arabic.
+🔗 **Live demo:[** PUT-YOUR-LIVE-LINK-HERE](https://youssefelshazly-com.lovable.app)
 
-Keep all text in one easy-to-edit content file so the owner can swap in their real name, services, and projects.
+## What's inside
+- Header with logo and navigation menu
+- Landing section with a headline
+- Features section (3 cards with icons)
+- Services section
+- Portfolio, About, and Contact sections
 
-This project was built with [Lovable](https://lovable.dev).
+## Built with
+- HTML5
+- CSS3
+- Font Awesome icons
 
-**Live app**: https://youssefelshazly-com.lovable.app
+## What I practiced
+- Structuring a full page with semantic HTML
+- Layouts with CSS (containers and grids)
+- Styling sections, cards, and navigation
+- Organizing files (`css/` folder for styles and images)
 
-## Build with Lovable
+## Run it locally
+Download the repository and open `index.html` in your browser.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/78976bf9-8248-4c9e-af21-a810170af3d5).
+## Credits
+Based on a free template from the Elzero Web School course. This is a practice project.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+## Contact
+📧 elshazlyyoussef10@gmail.com · 💼 [LinkedIn](https://www.linkedin.com/in/youssef-elshazly-3b0b44437)
