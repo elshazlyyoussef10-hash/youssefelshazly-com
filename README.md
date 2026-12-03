@@ -5,7 +5,7 @@
 
 A landing page for a creative agency, built to practice HTML and CSS. I followed the Elzero Web School course and rebuilt the design myself to learn the basics of page structure and styling.
 
-🔗 **Live demo:[** PUT-YOUR-LIVE-LINK-HERE](https://youssefelshazly-com.lovable.app)
+🔗 **Live demo:(https://youssefelshazly-com.lovable.app)
 
 ## What's inside
 - Header with logo and navigation menu
